@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Tab State Contract</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-peer-origin="__PEER_ORIGIN__">
+  <main>
+    <header>
+      <span class="eyebrow">BROWSER TEST LAB / 01</span>
+      <h1>Tab State Contract</h1>
+      <p>One browser context, isolated tab state. Explore how the same origin behaves in two tabs, and how a second origin adds another boundary.</p>
+    </header>
+    <section class="grid" aria-label="State inspection">
+      <article class="card">
+        <h2>01 · Identity</h2>
+        <dl>
+          <div><dt>Origin</dt><dd id="origin" data-testid="origin"></dd></div>
+          <div><dt>Tab label</dt><dd id="tab" data-testid="tab"></dd></div>
+          <div><dt>Mock marker</dt><dd id="marker" data-testid="marker" aria-live="polite"></dd></div>
+        </dl>
+        <p class="muted">The tab label is a URL parameter, not a browser identity or security boundary.</p>
+      </article>
+      <article class="card">
+        <h2>02 · Change state</h2>
+        <p class="muted">Only a fixed demo marker is stored in this tab's sessionStorage. No credentials, account state or tokens.</p>
+        <div class="actions">
+          <button type="button" class="primary" data-value="alpha">Set alpha</button>
+          <button type="button" data-value="beta">Set beta</button>
+          <button type="button" id="clear">Clear marker</button>
+        </div>
+        <p id="status" role="status">Ready.</p>
+      </article>
+      <article class="card wide">
+        <h2>03 · Try another boundary</h2>
+        <div class="actions">
+          <a id="same-tab" target="_blank" rel="noopener">Open same-origin tab</a>
+          <a id="other-origin" target="_blank" rel="noopener">Open second-origin tab</a>
+          <a id="navigate-origin">Switch this tab to peer origin</a>
+        </div>
+        <p class="muted">Set a marker before opening another tab. Compare each tab's marker, then reload. The links use noopener so this demo doesn't inherit an opener's initial storage copy. This is a lab, not a login implementation.</p>
+      </article>
+    </section>
+    <footer>TypeScript · Playwright · local-only synthetic fixture</footer>
+  </main>
+</body>
+</html>
