@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f0f3f5; --card: #fff; --text: #152331; --muted: #526371;
+  --border: #cbd6dd; --accent: #145c70; --accent-contrast: #fff; --subtle: #e4f0f2;
+  font: 16px/1.6 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0c1720; --card:#13242f; --text:#e9f1f4; --muted:#a9bcc6; --border:#385462; --accent:#7ed5dc; --accent-contrast:#0d222a; --subtle:#183a46; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+main { width: min(1120px,100%); margin: 0 auto; padding: clamp(1rem, 3vw, 3rem); }
+header { border-top: 5px solid var(--accent); padding: 1.5rem 0 1.25rem; }
+.eyebrow { letter-spacing: .12em; font-weight: 800; font-size: .75rem; color: var(--accent); }
+h1 { margin: .25rem 0; font-size: clamp(2.1rem, 6vw, 3.8rem); line-height: 1.08; letter-spacing: -.05em; }
+header p { max-width: 720px; margin: .8rem 0 0; color: var(--muted); font-size: 1.07rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+.card { min-width: 0; padding: clamp(1rem,2.4vw,1.8rem); border: 1px solid var(--border); background: var(--card); border-radius: 16px; }
+.wide { grid-column: 1/-1; }
+h2 { font-size: 1.13rem; margin: 0 0 1rem; }
+dl { margin: 0; display: grid; gap: .55rem; }
+dl div { padding: .7rem 1rem; background: var(--subtle); border-radius: .65rem; }
+dt { font-size: .76rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+dd { margin: .1rem 0 0; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+.muted, footer { font-size: .91rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.actions button, .actions a { display: inline-flex; align-items: center; min-height: 44px; padding: .6rem .9rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--card); color: var(--text); font: inherit; text-decoration: none; cursor: pointer; overflow-wrap: anywhere; }
+.actions .primary { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+.actions a { color: var(--accent); font-weight: 700; }
+.actions button:hover, .actions a:hover { border-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+footer { margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+@media (max-width: 710px) { .grid { grid-template-columns: 1fr; } }
